@@ -1,0 +1,58 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Versão: no GitHub Actions usa o número da execução; localmente usa 1.
+def ciRun = System.getenv("GITHUB_RUN_NUMBER")
+def vCode = ciRun ? ciRun.toInteger() : 1
+def vName = System.getenv("APP_VERSION_NAME") ?: "1.0.${vCode}"
+
+// Assinatura: se existirem as variáveis (secrets do GitHub), usa a sua chave.
+// Senão, usa a chave de desenvolvimento incluída no projeto (croqui-dev.jks),
+// para que todas as versões tenham a mesma assinatura e atualizem sem desinstalar.
+def ksFile = System.getenv("CROQUI_KEYSTORE")
+def hasOwnKey = ksFile && new File(ksFile).exists()
+
+android {
+    namespace 'br.com.croqui.plantabaixa'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "br.com.croqui.plantabaixa"
+        minSdk 26
+        targetSdk 34
+        versionCode vCode
+        versionName vName
+    }
+
+    signingConfigs {
+        release {
+            if (hasOwnKey) {
+                storeFile file(ksFile)
+                storePassword System.getenv("CROQUI_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("CROQUI_KEY_ALIAS")
+                keyPassword System.getenv("CROQUI_KEY_PASSWORD")
+            } else {
+                storeFile file("croqui-dev.jks")
+                storePassword "croqui123"
+                keyAlias "croqui"
+                keyPassword "croqui123"
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+        debug {
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- grade -->
+    <path android:strokeColor="#34404D" android:strokeWidth="0.8"
+        android:pathData="M30,36 H78 M30,48 H78 M30,60 H78 M30,72 H78 M36,30 V78 M48,30 V78 M60,30 V78 M72,30 V78"/>
+    <!-- paredes externas -->
+    <path android:fillColor="#00000000" android:strokeColor="#EEF2F6" android:strokeWidth="4"
+        android:strokeLineJoin="miter" android:pathData="M33,33 H75 V75 H33 Z"/>
+    <!-- parede interna e porta em arco -->
+    <path android:fillColor="#00000000" android:strokeColor="#EEF2F6" android:strokeWidth="4"
+        android:pathData="M54,33 V52 M33,56 H44"/>
+    <path android:fillColor="#00000000" android:strokeColor="#5FD3F3" android:strokeWidth="2"
+        android:pathData="M44,56 A10,10 0 0,1 54,66"/>
+    <!-- cota -->
+    <path android:fillColor="#00000000" android:strokeColor="#FFD75E" android:strokeWidth="1.6"
+        android:pathData="M33,82 H75 M33,79.5 V84.5 M75,79.5 V84.5"/>
+    <!-- marcador de snap -->
+    <path android:fillColor="#00000000" android:strokeColor="#FFE23D" android:strokeWidth="2"
+        android:pathData="M70,70 h10 v10 h-10 Z"/>
+</vector>
